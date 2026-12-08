@@ -1,0 +1,15 @@
+@startuml
+package "Browser" { [Dashboard UI] }
+package "Spring Boot" { [REST API]; [Firewall Engine]; [Rule Service / Repository]; [Packet Repository]; [Event Repository]; [Settings Repository] }
+database "SQLite" { [Rules]; [Packets]; [Events]; [Settings] }
+[Dashboard UI] --> [REST API] : HTTP JSON
+[REST API] --> [Firewall Engine]
+[REST API] --> [Rule Service / Repository]
+[Firewall Engine] --> [Rule Service / Repository]
+[Firewall Engine] --> [Packet Repository]
+[Firewall Engine] --> [Event Repository]
+[Rule Service / Repository] --> [Rules]
+[Packet Repository] --> [Packets]
+[Event Repository] --> [Events]
+[Settings Repository] --> [Settings]
+@enduml

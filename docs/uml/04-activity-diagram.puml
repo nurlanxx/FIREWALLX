@@ -1,0 +1,20 @@
+@startuml
+start
+:Receive packet request;
+:Validate address, port, protocol and direction;
+if (Valid?) then (yes)
+ :Sort enabled rules by priority;
+ while (Rule matches?) is (no)
+  :Check next rule;
+ endwhile (yes)
+ :Use matched rule action;
+ if (No rule matched?) then (yes)
+  :Apply configured default policy;
+ endif
+ :Persist packet and audit event;
+ :Return decision and explanation;
+else (no)
+ :Return HTTP 400 validation error;
+endif
+stop
+@enduml

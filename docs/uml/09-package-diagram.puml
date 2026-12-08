@@ -1,0 +1,16 @@
+@startuml
+package com.firewallx {
+ package controller
+ package engine
+ package domain
+ package repository
+ package config
+}
+controller ..> engine
+controller ..> repository
+engine ..> domain
+engine ..> repository
+config ..> domain
+config ..> repository
+repository ..> domain
+@enduml

@@ -1,0 +1,10 @@
+@startuml
+left to right direction
+actor Student
+rectangle FIREWALLX { usecase "Manage rules" as R; usecase "Simulate packet" as P; usecase "Inspect traffic and analytics" as A; usecase "Configure default policy" as C; usecase "Review and export event logs" as L }
+Student --> R
+Student --> P
+Student --> A
+Student --> C
+Student --> L
+@enduml

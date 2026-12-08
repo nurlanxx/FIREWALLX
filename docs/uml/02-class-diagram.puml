@@ -1,0 +1,18 @@
+@startuml
+class FirewallRule { id: Long; name: String; sourceIp: String; destinationIp: String; port: String; protocol: String; direction: String; action: String; priority: int; enabled: boolean }
+class PacketRecord { id: Long; sourceIp: String; destinationIp: String; port: int; decision: String; matchedRuleId: Long; timestamp: Instant }
+class EventLog { id: Long; eventType: String; severity: String; description: String }
+class ApplicationSetting { settingKey: String; settingValue: String }
+class FirewallEngine { +simulate(PacketRequest): PacketRecord }
+class ApiController
+class RuleRepository
+class PacketRepository
+FirewallEngine --> RuleRepository
+FirewallEngine --> PacketRepository
+FirewallEngine --> ApplicationSetting
+FirewallEngine ..> FirewallRule : evaluates
+FirewallEngine ..> PacketRecord : persists
+ApiController --> FirewallEngine
+ApiController --> RuleRepository
+ApiController --> EventLog
+@enduml

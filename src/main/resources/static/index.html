@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111116">
+  <title>FIREWALLX | Security Console</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#dashboard"><span class="brand-mark">F</span><span>FIREWALL<span class="accent">X</span><small>INTELLIGENT SIMULATOR</small></span></a>
+    <div class="nav-label">WORKSPACE</div>
+    <nav aria-label="Main navigation">
+      <a class="nav active" href="#dashboard"><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="11" width="7" height="10" rx="1.5"/><rect x="3" y="14" width="8" height="7" rx="1.5"/></svg></i>Dashboard</a>
+      <a class="nav" href="#rules"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3.5h10l4 4V21H5z"/><path d="M14 3.5V8h5M8 12h8M8 16h8"/></svg></i>Firewall Rules</a>
+      <a class="nav" href="#simulator"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h5l3-8 4 16 3-8h3"/></svg></i>Packet Simulator</a>
+      <a class="nav" href="#traffic"><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5m9 4h-5"/></svg></i>Traffic Monitor</a>
+      <a class="nav" href="#logs"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h14M5 9h14M5 14h9M5 19h9"/><circle cx="18" cy="17" r="3"/></svg></i>Event Logs</a>
+      <a class="nav" href="#analytics"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10m5 10V4m5 16v-7m5 7V7"/></svg></i>Analytics</a>
+      <a class="nav" href="#settings"><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1 1.7-1.7 2.9-2 .1-.1 1.8h-3.4l-.7-1.8h-1.2l-1.5 1.1-2.9-1.7-.1-2-1.8-.7v-3.4l1.8-.7v-1.2L5.8 9.7l1.7-2.9 2 .1.7-1.8h3.4l.7 1.8h1.2l1.5-1.1 2.9 1.7.1 2 1.8.7v3.4z" transform="translate(-1 -1) scale(.95)"/></svg></i>Settings</a>
+      <a class="nav" href="#about"><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 1 1 3.8 1.7c-1.1.9-1.6 1.2-1.6 2.8M12 17h.01"/></svg></i>About Project</a>
+    </nav>
+    <div class="sidebar-bottom"><div class="status-dot"></div><div>SIMULATION ENGINE<small>Operational · Local mode</small></div></div>
+  </aside>
+  <main class="main">
+    <header><div><div class="eyebrow" id="crumb">OVERVIEW</div><h1 id="page-title">Dashboard</h1></div><div class="head-right"><span class="live"><b></b> ENGINE ONLINE</span><span id="clock"></span><div class="avatar" aria-label="FIREWALLX profile">FX</div></div></header>
+    <section id="content" aria-live="polite"></section>
+    <footer>FIREWALLX <span>EDUCATIONAL FIREWALL RULES SIMULATOR</span><span class="footer-right">LOCAL SIMULATION ONLY</span></footer>
+  </main>
+  <dialog id="modal" aria-label="Firewall rule editor"><form method="dialog"><button class="close" aria-label="Close dialog">×</button></form><div id="modal-body"></div></dialog>
+  <script src="/js/app.js"></script>
+</body>
+</html>

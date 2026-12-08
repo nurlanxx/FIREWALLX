@@ -1,0 +1,3 @@
+package com.firewallx.domain;
+import jakarta.persistence.*; import java.time.Instant;
+@Entity @Table(name="event_logs") public class EventLog { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id; private String eventType,severity,description; private Instant timestamp=Instant.now(); public EventLog(){} public EventLog(String t,String s,String d){eventType=t;severity=s;description=d;} public Long getId(){return id;} public String getEventType(){return eventType;} public String getSeverity(){return severity;} public String getDescription(){return description;} public Instant getTimestamp(){return timestamp;} }

@@ -1,0 +1,30 @@
+@startuml
+entity firewall_rules {
+ * id : INTEGER <<PK>>
+ --
+ name : TEXT
+ source_ip : TEXT
+ destination_ip : TEXT
+ port : TEXT
+ protocol : TEXT
+ direction : TEXT
+ action : TEXT
+ priority : INTEGER
+ enabled : BOOLEAN
+}
+entity packet_records {
+ * id : INTEGER <<PK>>
+ --
+ source_ip : TEXT
+ destination_ip : TEXT
+ port : INTEGER
+ protocol : TEXT
+ direction : TEXT
+ decision : TEXT
+ matched_rule_id : INTEGER <<FK logical>>
+ timestamp : DATETIME
+}
+entity event_logs { * id : INTEGER <<PK>>; event_type : TEXT; severity : TEXT; description : TEXT }
+entity application_settings { * setting_key : TEXT <<PK>>; setting_value : TEXT }
+firewall_rules ||..o{ packet_records : matched rule snapshot
+@enduml

@@ -1,0 +1,16 @@
+@startuml
+[*] --> Received
+Received --> Validating
+Validating --> Rejected : invalid request
+Validating --> Evaluating : valid request
+Evaluating --> Matched : enabled rule matches
+Evaluating --> DefaultPolicy : no rule matches
+Matched --> Accepted : action ACCEPT
+Matched --> Dropped : action DROP
+DefaultPolicy --> Accepted : default ACCEPT
+DefaultPolicy --> Dropped : default DROP
+Accepted --> Persisted
+Dropped --> Persisted
+Persisted --> [*]
+Rejected --> [*]
+@enduml

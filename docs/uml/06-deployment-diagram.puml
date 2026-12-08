@@ -1,0 +1,11 @@
+@startuml
+node "Student workstation" {
+ artifact "Web browser" as browser
+ node "Java 21+ process" {
+  artifact "FIREWALLX Spring Boot application" as app
+  database "./data/firewallx.db" as db
+ }
+}
+browser --> app : HTTP localhost:8080
+app --> db : JDBC / SQLite
+@enduml

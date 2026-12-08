@@ -1,0 +1,19 @@
+@startuml
+actor User
+participant "Browser UI" as UI
+participant ApiController as API
+participant FirewallEngine as Engine
+participant RuleRepository as Rules
+participant PacketRepository as Packets
+User -> UI: Enter packet and simulate
+UI -> API: POST /api/simulator/simulate
+API -> Engine: simulate(request)
+Engine -> Rules: find enabled rules by priority
+Rules --> Engine: ordered candidates
+Engine -> Engine: validate and evaluate first match
+Engine -> Packets: save decision
+Packets --> Engine: persisted record
+Engine --> API: packet result and explanation
+API --> UI: JSON response
+UI --> User: show ACCEPT or DROP
+@enduml
