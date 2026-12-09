@@ -2,10 +2,6 @@
 
 FIREWALLX is a local educational application for learning how prioritized firewall policies evaluate packets. It accepts synthetic packet descriptions, evaluates them in a Java engine, saves the result in SQLite, and explains the matching rule or default policy. It is not a production firewall and does not configure operating system firewalls, inspect interfaces, or capture network traffic.
 
-## Purpose and audience
-
-Firewall policies can be difficult to understand from rule lists alone. FIREWALLX gives university students, instructors, and security learners a safe way to create rules, run examples, and inspect the result. Its goals are to demonstrate first-match processing, IPv4 CIDR matching, policy defaults, persistent audit history, and basic traffic analysis.
-
 ## Features
 
 - Rule CRUD with priority, enabled status, IP/CIDR, port, protocol, direction, action, and description.
